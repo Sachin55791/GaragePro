@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23b7ed63%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%2318241f%27%3EG%3C/text%3E%3C/svg%3E">
+  <title>GaragePro | Smart Garage Management & Roadside Assistance</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">G</span> Garage<span>Pro</span></a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#services">Services</a>
+    <button class="btn btn-outline" id="openAdminLogin">Super Admin</button>
+    <button class="btn btn-outline" id="openLogin">Login</button>
+    <button class="btn btn-primary" id="openRegister">Get started</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">YOUR ROAD. OUR RESPONSIBILITY.</span>
+      <h1>Car trouble?<br><em>Help is closer</em> than you think.</h1>
+      <p>Find verified nearby garages, request roadside assistance, track your mechanic live, pay securely, and get back on the road.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" id="heroRegister">Find a garage <span>→</span></button>
+        <a class="text-link" href="#how">See how it works ↗</a>
+      </div>
+      <div class="trust-row">
+        <span>✓ Super Admin verified garages</span>
+        <span>✓ Live status & GPS tracking</span>
+        <span>✓ AI vehicle assistant</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="map-card">
+        <div class="map-top">
+          <span class="live-dot"></span> GARAGES AROUND YOU <span class="map-count">NEARBY</span>
+        </div>
+        <div class="map-visual">
+          <div class="road road-a"></div>
+          <div class="road road-b"></div>
+          <div class="road road-c"></div>
+          <span class="pin pin-main">⌖</span>
+          <span class="pin pin-one">🔧</span>
+          <span class="pin pin-two">🔧</span>
+          <span class="pin pin-three">🔧</span>
+          <div class="map-label">Your breakdown location</div>
+        </div>
+        <div class="map-foot">
+          <div><strong>Nearby help,</strong><small>when you need it most.</small></div>
+          <span class="distance-pill">GPS + MAP READY</span>
+        </div>
+      </div>
+      <div class="floating-note">
+        <span>✦</span>
+        <div><b>End-to-end workflow</b><small>Request · Mechanic · Track · Pay · Review</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><b>3 roles</b><span>Customer · Owner · Super Admin</span></div>
+    <div><b>Nearby GPS</b><span>Distance & radius discovery</span></div>
+    <div><b>Live updates</b><span>WebSocket/STOMP notifications</span></div>
+    <div><b>Razorpay & AI</b><span>Test payments & vehicle helper</span></div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="section-heading">
+      <span class="eyebrow">SIMPLE BY DESIGN</span>
+      <h2>Help is just <em>three steps</em> away.</h2>
+      <p>From a sudden breakdown to a planned service, GaragePro keeps customers, garages, and mechanics connected.</p>
+    </div>
+    <div class="steps">
+      <article>
+        <span class="step-no">01</span>
+        <div class="step-icon">⌖</div>
+        <h3>Share location & search</h3>
+        <p>Use browser GPS or enter coordinates to discover Super Admin approved garages within your radius.</p>
+      </article>
+      <article>
+        <span class="step-no">02</span>
+        <div class="step-icon">▤</div>
+        <h3>Submit request & photos</h3>
+        <p>Add vehicle details, problem description, required service, and optional breakdown photos.</p>
+      </article>
+      <article>
+        <span class="step-no">03</span>
+        <div class="step-icon">↗</div>
+        <h3>Track, pay & review</h3>
+        <p>Follow every status update, track live mechanic location, pay via Razorpay test mode, and leave a review.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="section-heading">
+      <span class="eyebrow">WHAT WE CONNECT</span>
+      <h2>Support for every <em>mile.</em></h2>
+    </div>
+    <div class="service-grid">
+      <div>🔋 <b>Battery issues</b><small>Jump start & replacement</small></div>
+      <div>🛞 <b>Tyre puncture</b><small>Flat tyre assistance</small></div>
+      <div>⚙️ <b>Engine trouble</b><small>Diagnosis & repair</small></div>
+      <div>🚚 <b>Towing service</b><small>Vehicle breakdown recovery</small></div>
+      <div>🧰 <b>General servicing</b><small>Planned maintenance</small></div>
+      <div>🚨 <b>Emergency help</b><small>Mechanic at your location</small></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <span class="eyebrow">GARAGES, MEET YOUR CUSTOMERS</span>
+      <h2>Own a garage? <em>Grow with us.</em></h2>
+      <p>Register your workshop, submit profile and photos for Super Admin approval, manage mechanics, and serve nearby drivers.</p>
+    </div>
+    <button class="btn btn-light" id="ownerRegister">Register your garage →</button>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#"><span class="brand-mark">G</span> Garage<span>Pro</span></a>
+  <span>Built to get you moving.</span>
+  <span>© 2026 GaragePro</span>
+</footer>
+
+<div class="modal hidden" id="authModal">
+  <div class="modal-card">
+    <button class="close" id="closeModal">×</button>
+    <div class="modal-head">
+      <span class="eyebrow">WELCOME TO GARAGEPRO</span>
+      <h2 id="modalTitle">Login to continue</h2>
+      <p id="modalSub">Access your GaragePro account.</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="customer">Customer signup</button>
+      <button class="tab" data-tab="owner">Garage signup</button>
+    </div>
+    <form id="authForm">
+      <div id="formFields"></div>
+      <button class="btn btn-primary full" type="submit" id="submitAuth">Continue →</button>
+    </form>
+    <p class="form-note" id="authMessage"></p>
+  </div>
+</div>
+
+<div class="app-shell hidden" id="dashboard">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">G</span> Garage<span>Pro</span></a>
+    <div class="side-user">
+      <div class="avatar" id="userAvatar">G</div>
+      <div>
+        <b id="sideName">User</b>
+        <small id="sideRole">CUSTOMER</small>
+      </div>
+    </div>
+    <nav id="sideNav"></nav>
+    <button class="logout" id="logout">↪ Sign out</button>
+  </aside>
+  <section class="workspace">
+    <header class="dash-top">
+      <div>
+        <span class="eyebrow" id="wsBanner">GARAGEPRO WORKSPACE</span>
+        <h2 id="dashTitle">Dashboard</h2>
+      </div>
+      <div class="top-actions">
+        <span class="ws-badge" id="wsLiveStatus">Live: connecting</span>
+        <button class="icon-btn" id="refreshBtn" title="Refresh">↻</button>
+        <button class="icon-btn" id="notificationBtn" title="Notifications">🔔 <span class="badge-count hidden" id="unreadBadge">0</span></button>
+      </div>
+    </header>
+    <div id="dashAlert" class="alert hidden"></div>
+    <div id="dashContent"></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>

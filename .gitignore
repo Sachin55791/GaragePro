@@ -1,0 +1,6 @@
+target/
+.env
+backend/src/main/resources/.env
+.vscode/
+.idea/
+*.log

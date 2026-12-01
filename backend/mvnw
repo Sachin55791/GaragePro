@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+# GaragePro Maven bootstrap (macOS/Linux): uses "mvn" from PATH, otherwise downloads Apache Maven 3.9.9 once.
+set -e
+MVN_VERSION=3.9.9
+PROJECT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+if command -v mvn >/dev/null 2>&1; then
+  exec mvn -f "$PROJECT_DIR/pom.xml" "$@"
+fi
+MVN_ROOT="$HOME/.garagepro/maven"
+MVN_HOME="$MVN_ROOT/apache-maven-$MVN_VERSION"
+if [ ! -x "$MVN_HOME/bin/mvn" ]; then
+  echo "Maven not found on PATH - downloading Apache Maven $MVN_VERSION ..."
+  mkdir -p "$MVN_ROOT"
+  URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$MVN_VERSION/apache-maven-$MVN_VERSION-bin.tar.gz"
+  if command -v curl >/dev/null 2>&1; then curl -fsSL "$URL" | tar -xz -C "$MVN_ROOT"; else wget -qO- "$URL" | tar -xz -C "$MVN_ROOT"; fi
+fi
+exec "$MVN_HOME/bin/mvn" -f "$PROJECT_DIR/pom.xml" "$@"
